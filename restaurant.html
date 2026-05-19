@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu'vibe Bistro | Healthy Eats & Craft Drinks</title>
+    <style>
+        :root {
+            --bg-main: #ffffff;        /* Pure white space canvas background */
+            --surface: #f8fafc;        /* Soft crisp elevated surface frames */
+            --border: #e2e8f0;         /* Minimal subtle layout dividers */
+            --accent: #10b981;         /* Vibrant organic emerald primary */
+            --accent-hover: #059669;   /* Deep emerald hover state */
+            --text-main: #0f172a;      /* Sharp luxury charcoal headings */
+            --text-muted: #475569;     /* Deep slate readable secondary text */
+            --tag-vegan: #059669;
+            --tag-gf: #d97706;
+            --tag-keto: #2563eb;
+            --radius: 12px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+        /* --- SITE NAVIGATION HEADER --- */
+        .site-nav-header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .nav-wrapper {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1.25rem;
+            }
+        }
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        .nav-links a.active {
+            color: var(--accent-hover);
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        /* --- IMMERSIVE LIGHT HERO CONTAINER --- */
+        .hero {
+            position: relative;
+            height: 50vh;
+            min-height: 380px;
+            background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.98)), 
+                        url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=1200') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+        .hero p {
+            color: var(--accent-hover);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 2.5rem;
+        }
+        /* --- BRIGHT FLOATING VITAL STATS --- */
+        .vitals-container {
+            max-width: 1100px;
+            margin: -4rem auto 5rem;
+            padding: 0 1.25rem;
+            position: relative;
+            z-index: 20;
+        }
+        .vitals-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+            padding: 2.5rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            text-align: center;
+        }
+        .vital-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .vital-block:not(:last-child) {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+        }
+        @media (min-width: 768px) {
+            .vital-block:not(:last-child) {
+                border-bottom: none;
+                border-right: 1px solid var(--border);
+                padding-bottom: 0;
+                padding-right: 1rem;
+            }
+        }
+        .vital-block h3 {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.75rem;
+        }
+        .vital-block p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .phone-link {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-hover);
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .phone-link:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+        .main-cta {
+            display: inline-block;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.95rem 2.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            border: none;
+            cursor: pointer;
+        }
+        .main-cta:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
+        }
+        /* --- WHITE SPACE FRAMEWORK --- */
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* --- BRIGHT MENU STRUCTURE --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 6rem;
+        }
+        .card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #cbd5e1;
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.06);
+        }
+        .card-img-frame {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background-color: var(--surface);
+        }
+        .card-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .card:hover .card-img-frame img {
+            transform: scale(1.03);
+        }
+        .card-body {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+        .card-meta h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .price-tag {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge.vegan { background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        .badge.gf { background-color: #fffbeb; color: #d97706; border: 1px solid #fef3c7; }
+        .badge.keto { background-color: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+        /* --- FOOD GALLERY GRID --- */
+        .gallery-shelf {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 6rem;
+        }
+        @media (min-width: 768px) {
+            .gallery-shelf {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .gallery-shelf {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .gallery-tile {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        .gallery-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-tile:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-shield {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.1) 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.25rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-tile:hover .gallery-shield {
+            opacity: 1;
+        }
+        .gallery-shield p {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            transform: translateY(8px);
+            transition: var(--transition);
+        }
+        .gallery-tile:hover .gallery-shield p {
+            transform: translateY(0);
+        }
+        /* --- MODER RESERVATION FRAME --- */
+        .reservation-block {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            max-width: 720px;
+            margin: 0 auto 6rem;
+        }
+        @media (min-width: 768px) {
+            .reservation-block { padding: 4rem; }
+        }
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 540px) {
+            .split-row { grid-template-columns: 1fr 1fr; }
+        }
+        .input-pack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .input-pack label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .input-pack input, .input-pack select {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .input-pack input:focus, .input-pack select:focus {
+            border-color: var(--text-main);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05);
+        }
+        .btn-stretch {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1.1rem;
+        }
+        /* --- MAP FRAME --- */
+        .map-frame {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2rem;
+        }
+        footer {
+            text-align: center;
+            padding: 5rem 1rem 4rem;
+            border-top: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY NAVIGATION -->
+    <nav class="site-nav-header">
+        <div class="nav-wrapper">
+            <div class="nav-brand">Eu'vibe Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gym.html">Fitness Center</a></li>
+                <li><a href="restaurant.html" class="active">Bistro Restaurant</a></li>
+                <li><a href="internet-cafe.html">Internet Cafe</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO PROFILE HEADER -->
+    <header class="hero">
+        <p>Healthy Dining, Redefined</p>
+        <h1>Eu'vibe Bistro</h1>
+        <a href="#book-table" class="main-cta">Reserve a Table</a>
+    </header>
+
+    <!-- FLOATING VITAL OPERATIONAL INFORMATION -->
+    <section class="vitals-container">
+        <div class="vitals-card">
+            <div class="vital-block">
+                <h3>Find Us Here</h3>
+                <p style="font-weight: 600; color: var(--text-main);">Plot 12, Pallisa Road</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Central Business District, Mbale</p>
+                <a href="#location-map" style="color: var(--accent-hover); font-size: 0.85rem; font-weight: bold; margin-top: 0.5rem; text-decoration: underline;">Scroll to Map &darr;</a>
+            </div>
+            <div class="vital-block">
+                <h3>Kitchen Hours</h3>
+                <p><strong>Mon – Sat:</strong> 7:30 AM – 10:30 PM</p>
+                <p><strong>Sundays:</strong> 9:00 AM – 9:00 PM</p>
+            </div>
+            <div class="vital-block">
+                <h3>Call to Order</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.25rem;">Tap link to call directly:</p>
+                <a href="tel:+256700123456" class="phone-link">
+                    <span>+256 700 123 456</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRINCIPAL MENU ENGINE -->
+    <main class="wrapper">
+        <section id="menu-section">
+            <div class="section-title">
+                <h2>Our Daily Curated Menu</h2>
+                <p>Nutrient-dense choices created with pristine ingredients sourced from local Bugisu smallholder farms.</p>
+            </div>
+            <div class="menu-grid">
+                <!-- Item 1: Salad -->
+                <article class="card">
+                    <div class="card-img-frame">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=500" alt="Superfood Harvest Salad">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <h3>Superfood Salad</h3>
+                            <span class="price-tag">Shs 22,000</span>
+                        </div>
+                        <p class="card-text">Crisp organic kale, shredded red cabbage, avocado chunks, roasted pumpkin seeds, and a sharp ginger-tamarind dressing.</p>
+                        <div class="badge-row">
+                            <span class="badge vegan">Vegan</span>
+                            <span class="badge gf">Gluten-Free</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Item 2: Bowl -->
+                <article class="card">
+                    <div class="card-img-frame">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" alt="Sesame Ginger Salmon Bowl">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <h3>Sesame Salmon Bowl</h3>
+                            <span class="price-tag">Shs 38,000</span>
+                        </div>
+                        <p class="card-text">Pan-seared wild salmon served over a warm cushion of cauliflower rice, steamed spinach, and homemade pickled cucumbers.</p>
+                        <div class="badge-row">
+                            <span class="badge gf">Gluten-Free</span>
+                            <span class="badge keto">Keto Style</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- Item 3: Drink -->
+                <article class="card">
+                    <div class="card-img-frame">
+                        <img src="https://images.unsplash.com/photo-1623065422902-30a2d47794ff?q=80&w=500" alt="Zesty Green Coldpressed Elixir">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <h3>Zesty Green Elixir</h3>
+                            <span class="price-tag">Shs 12,000</span>
+                        </div>
+                        <p class="card-text">Cold-pressed crisp celery, local green apples, fresh cucumber slice, mint leaves, and concentrated raw ginger extract root.</p>
+                        <div class="badge-row">
+                            <span class="badge vegan">Vegan</span>
+                            <span class="badge gf">Gluten-Free</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PICTURE GALLERY SECTOR -->
+        <section id="gallery-section">
+            <div class="section-title">
+                <h2>Our Visual Kitchen Feed</h2>
+                <p>Explore today's freshly assembled items and kitchen specialities right off the pass.</p>
+            </div>
+            <div class="gallery-shelf">
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=400" alt="Quinoa Mediterranean Bowl">
+                    <div class="gallery-shield"><p>Quinoa Med Bowl</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?q=80&w=400" alt="Citrus Turmeric Immune Shot">
+                    <div class="gallery-shield"><p>Turmeric Boost Tonic</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1551326805-52199650f968?q=80&w=400" alt="Berry Protein Blend Parfait">
+                    <div class="gallery-shield"><p>Antioxidant Berry Puree</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=400" alt="Seared Tofu & Roasted Broccoli">
+                    <div class="gallery-shield"><p>Crisp Chili Tofu Platter</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?q=80&w=400" alt="Wholesome Avocado Hummus Toast">
+                    <div class="gallery-shield"><p>Avocado Hummus Crunch</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?q=80&w=400" alt="Fresh Summer Macro Bowl">
+                    <div class="gallery-shield"><p>Nourish Protein Macro Bowl</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=400" alt="Matcha Mint Morning Smoothie">
+                    <div class="gallery-shield"><p>Ceremonial Matcha Smoothie</p></div>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1447078806655-40579c2520d6?q=80&w=400" alt="Roasted Root Harvest Salad">
+                    <div class="gallery-shield"><p>Warm Maple Root Medley</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONLINE RESERVATION ENGINE -->
+        <section id="book-table">
+            <div class="section-title">
+                <h2>Book a Table Instantly</h2>
+                <p>Fill out your dining preferences below to secure your placement. Confirmations are instantaneous.</p>
+            </div>
+            <div class="reservation-block">
+                <form onsubmit="alert('Congratulations! Your table reservation at Eu\'vibe has been locked in.'); return false;">
+                    <div class="split-row">
+                        <div class="input-pack">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required placeholder="e.g., Masaba Peter">
+                        </div>
+                        <div class="input-pack">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="6">6+ Guests (Group Event)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="split-row">
+                        <div class="input-pack">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="input-pack">
+                            <label for="time">Preferred Time</label>
+                            <select id="time">
+                                <option>12:00 PM (Lunch)</option>
+                                <option>1:30 PM (Lunch)</option>
+                                <option>6:30 PM (Dinner)</option>
+                                <option>8:00 PM (Dinner)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="main-cta btn-stretch">Complete Table Booking</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- GOOGLE MAPS EMBEDDED ZONE -->
+        <section id="location-map">
+            <div class="section-header section-title">
+                <h2>Our Street Location</h2>
+                <p>Centrally positioned on Pallisa Road in Mbale City for straightforward pickups and sit-down dining access.</p>
+            </div>
+            <div class="map-frame">
+                <!-- Map focused precisely on Mbale Center -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15957.197361848528!2d34.1751!3d1.0789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1778b663b61cbdfb%3A0x6b4f74ab70308d!2sMbale!5e0!3m2!1sen!2sug!4v1710000000000!5m2!1sen!2sug" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Eu'vibe Hub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Prevents users from booking a table on past dates
+        document.getElementById('date').min = new Date().toISOString().split("T")[0];
+    </script>
+</body>
+</html>

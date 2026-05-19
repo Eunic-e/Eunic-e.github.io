@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu'Vibe Kinetic | Professional Fitness Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #002b36;
+            --ocean-glow: #008b8b;
+            --accent-cyan: #00ffff;
+            --accent-gold: #b38b40;
+            --bg-light: #f4f7f6;
+            --surface: #ffffff;
+            --text-dark: #1a1a1a;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --border-frame: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            border: var(--border-frame) solid var(--ocean-deep);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header { background: var(--ocean-deep); padding: 2.5rem 5%; text-align: center; }
+        .logo-text { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 4px; }
+        
+        .nav-bar {
+            background: var(--surface);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 1rem 0;
+            display: flex; justify-content: center;
+        }
+        .nav-links { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+        .nav-links a { text-decoration: none; color: var(--ocean-deep); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; padding: 5px 10px; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- TAB NAVIGATION SYSTEM --- */
+        .tab-menu {
+            background: var(--ocean-deep);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+        .tab-btn.active { background: var(--accent-cyan); color: var(--ocean-deep); }
+        .tab-btn.get-started-tab { background: var(--accent-gold); color: white; }
+
+        .container { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
+        .tab-content { display: none; animation: fadeIn 0.6s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- GRID & GALLERY STYLES --- */
+        .grid-system {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .visual-card {
+            background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition); border: 1px solid #eee;
+        }
+        .visual-card:hover { transform: translateY(-10px); border-color: var(--accent-cyan); }
+        .visual-card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 1.5rem; }
+
+        /* --- EQUIPMENT GALLERY --- */
+        .equipment-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .equipment-gallery img {
+            width: 100%; height: 200px; object-fit: cover; border-radius: 10px;
+            border: 2px solid var(--ocean-glow); transition: 0.3s;
+        }
+        .equipment-gallery img:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        /* --- REGISTRATION FORM --- */
+        .form-container {
+            max-width: 700px; margin: 0 auto; background: var(--surface);
+            padding: 3rem; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 700; color: var(--ocean-deep); }
+        input, select, textarea {
+            width: 100%; padding: 15px; border-radius: 8px; border: 2px solid #eee; outline: none;
+        }
+        input:focus { border-color: var(--accent-cyan); }
+        .submit-btn {
+            width: 100%; padding: 20px; background: var(--accent-cyan); color: var(--ocean-deep);
+            font-weight: 900; border: none; border-radius: 50px; cursor: pointer; font-size: 1.1rem;
+        }
+
+        /* --- PRICING TIERS --- */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
+        }
+        .tier-card {
+            padding: 2.5rem; text-align: center; background: #fff; border-radius: 20px; border: 2px solid #eee;
+        }
+        .tier-card.pro { border-color: var(--accent-gold); transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--ocean-deep); color: #fff; padding: 5rem 5% 3rem; text-align: center; border-top: 5px solid var(--accent-gold); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-text">EU'VIBE KINETIC</h1>
+    </header>
+
+    <nav class="nav-bar">
+        <ul class="nav-links">
+            <li><a href="index.html">The Hub</a></li>
+            <li><a href="restaurant.html">Eatery</a></li>
+            <li><a href="gym.html">Gym</a></li>
+            <li><a href="internet cafe.html">Tech</a></li>
+            <li><a href="developer.html">Agency</a></li>
+        </ul>
+    </nav>
+
+    <div class="tab-menu">
+        <button class="tab-btn active" onclick="openTab(event, 'workouts')">PROGRAMS</button>
+        <button class="tab-btn" onclick="openTab(event, 'gallery')">EQUIPMENT</button>
+        <button class="tab-btn" onclick="openTab(event, 'pricing')">MEMBERSHIPS</button>
+        <button class="tab-btn get-started-tab" onclick="openTab(event, 'register')">GET STARTED</button>
+    </div>
+
+    <main class="container">
+
+        <section id="workouts" class="tab-content active">
+            <h2 style="text-align:center; margin-bottom: 3rem;">Training Modalities</h2>
+            <div class="grid-system">
+                <article class="visual-card">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600" alt="Strength">
+                    <div class="card-body"><h3>Strength Axis</h3><p>High-density power training and bodybuilding.</p></div>
+                </article>
+                <article class="visual-card">
+                    <img src="https://images.unsplash.com/photo-1518611012118-296072bb58c4?auto=format&fit=crop&w=600" alt="Cardio">
+                    <div class="card-body"><h3>Metabolic Flow</h3><p>Endurance and cardiovascular efficiency programs.</p></div>
+                </article>
+                <article class="visual-card">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600" alt="Yoga">
+                    <div class="card-body"><h3>Zen Matrix</h3><p>Flexibility, mobility, and recovery sessions.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery" class="tab-content">
+            <h2 style="text-align:center; margin-bottom: 1rem;">Premier Asset Inventory</h2>
+            <p style="text-align:center; margin-bottom: 3rem;">Professional grade equipment curated for a lean footprint.</p>
+            <div class="equipment-gallery">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=400" alt="Treadmill">
+                <img src="https://images.unsplash.com/photo-1591940742888-3486a7681347?auto=format&fit=crop&w=400" alt="Dumbbells">
+                <img src="https://images.unsplash.com/photo-1594737625785-a6bad33ff113?auto=format&fit=crop&w=400" alt="Rack">
+                <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=400" alt="Bench">
+                <img src="https://images.unsplash.com/photo-1623910606346-6819349c2560?auto=format&fit=crop&w=400" alt="Plates">
+                <img src="https://images.unsplash.com/photo-1590239926044-245388cc364f?auto=format&fit=crop&w=400" alt="Kettlebell">
+                <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=400" alt="Cable Machine">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400" alt="Bike">
+            </div>
+        </section>
+
+        <section id="pricing" class="tab-content">
+            <h2 style="text-align:center; margin-bottom: 3rem;">Membership Tiers</h2>
+            <div class="pricing-grid">
+                <div class="tier-card">
+                    <h3>CORE</h3>
+                    <p style="font-size: 2rem; font-weight: 900;">$49/mo</p>
+                    <ul style="list-style:none; margin: 1.5rem 0; opacity: 0.8;">
+                        <li>Daily Gym Access</li>
+                        <li>Standard Locker</li>
+                    </ul>
+                </div>
+                <div class="tier-card pro">
+                    <span style="background: var(--accent-gold); color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.7rem;">INVESTOR CHOICE</span>
+                    <h3>ELITE</h3>
+                    <p style="font-size: 2rem; font-weight: 900;">$99/mo</p>
+                    <ul style="list-style:none; margin: 1.5rem 0; opacity: 0.8;">
+                        <li>24/7 Biometric Access</li>
+                        <li>Personal Training</li>
+                    </ul>
+                </div>
+                <div class="tier-card">
+                    <h3>INFINITY</h3>
+                    <p style="font-size: 2rem; font-weight: 900;">$149/mo</p>
+                    <ul style="list-style:none; margin: 1.5rem 0; opacity: 0.8;">
+                        <li>All Elite Features</li>
+                        <li>15% Eatery Discount</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="tab-content">
+            <div class="form-container">
+                <h2 style="text-align:center; margin-bottom: 2rem;">Secure Your Membership</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Membership Tier</label>
+                        <select required>
+                            <option value="">Select Tier</option>
+                            <option>Core - $49</option>
+                            <option>Elite - $99</option>
+                            <option>Infinity - $149</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fitness Goals</label>
+                        <textarea placeholder="Tell us your target..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">PROCEED TO BIOMETRIC SETUP</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div style="color: var(--accent-gold); font-weight: 900; font-size: 1.5rem; margin-bottom: 1rem;">EU'VIBE</div>
+        <p style="max-width: 600px; margin: 0 auto; opacity: 0.7; font-size: 0.9rem;">
+            A high-margin lifestyle ecosystem consolidating gym, restaurant, and tech services.
+        </p>
+        <p style="margin-top: 2rem; font-size: 0.7rem; opacity: 0.5;">&copy; 2026 EU'VIBE | REVENUE SYNERGY DEFINED</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            setTimeout(() => { document.getElementById(tabName).classList.add("active"); }, 10);
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
